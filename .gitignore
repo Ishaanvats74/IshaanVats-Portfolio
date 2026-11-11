@@ -6,3 +6,6 @@ media/
 *.tsbuildinfo
 playwright-report/
 test-results/
+
+# Keep raw load-generator logs local; checked-in JSON summaries retain failures.
+docs/performance/*.log

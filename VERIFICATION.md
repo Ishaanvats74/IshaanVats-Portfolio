@@ -1,3 +1,11 @@
+# Production load audit - 27 October 2026
+
+Production build (all sixteen generated pages), TypeScript, ESLint and all thirty regression tests passed. All fifteen public route smoke checks passed through the cached-mode launcher. Live local protocol checks confirmed RSC returns text/x-component with BYPASS, cookie-bearing documents bypass HTML caching, and /api/users/me remains JSON/BYPASS. Authorization/multipart/response-cookie preservation and cache-isolation/write-race behavior are covered by disposable HTTP fixtures. No production CMS data, credentials or schema was changed.
+
+At scheduled 500 requests/s with gzip and the same bounded VU allocation, direct Next delivered about 116/s with p95 2,073.83ms and 5,681 dropped iterations; final cached mode delivered about 495/s with p95 14.69ms and zero drops. HTTP errors were zero in both. A final 1,000/s ramp/60-second hold passed with p95 11.83ms, p99 25.94ms, zero HTTP errors/drops and 70,375 total requests including warmup/ramps. A three-user, four-page HTTP mix passed. One earlier 2,000/s ramp passed but its final repeat dropped 4,111 iterations; the failure is retained and 2,000/s or 8,000 concurrent users are not certified.
+
+The gateway is opt-in via npm run start:cached; normal npm start and Vercel deployment are unchanged. Existing static rendering/ISR, auth, database pool and frontend were retained. The frontend split experiment was reverted after only a 225-byte emitted-script difference. Full architecture, diagnosis, commands, raw results, resource caveats and remaining gaps: docs/performance/AUDIT.md and docs/performance/results.md.
+
 # GSAP scrolling and responsive motion — 27 October 2026
 
 Replaced public Motion scroll hooks, continuous section perspective/rotation, nested entry scaling and archive layout animation with a shared GSAP/ScrollTrigger engine. Desktop ScrollSmoother uses a short 0.55-second catch-up; touch, narrow and reduced-motion layouts retain native scrolling. Fixed header/cursor/progress UI lives outside the transformed content. Route and breakpoint cleanup owns all contexts/listeners/observers; same-page anchors, initial deep links and skip-link focus are handled explicitly. A single debounced size observer waits for scrolling to stop before refreshing geometry.

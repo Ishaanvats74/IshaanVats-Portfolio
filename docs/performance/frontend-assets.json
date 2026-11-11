@@ -1,0 +1,14 @@
+{
+  "before": {
+    "htmlBytes": 114946,
+    "scriptCount": 13,
+    "uncompressedScriptBytes": 789484
+  },
+  "after": {
+    "htmlBytes": 115994,
+    "scriptCount": 13,
+    "uncompressedScriptBytes": 789259
+  },
+  "note": "Emitted script references including the nomodule polyfill; not transferred browser bytes or a Web Vitals measurement.",
+  "decision": "Rich-text component split reverted: 225-byte difference is not a material homepage bundle improvement. Original rendering retained."
+}

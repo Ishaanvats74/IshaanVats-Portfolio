@@ -97,3 +97,8 @@ Portfolio → Certificates stores participated/organized event certificates, ima
 
 
 GSAP scrolling and responsive motion behavior are documented in [docs/motion-guide.md](docs/motion-guide.md). No new dependencies are required; use `npm run dev` for local editing.
+
+
+### Production load testing
+
+See [the measured audit](docs/performance/AUDIT.md) and [raw comparison](docs/performance/results.md). `npm start` remains direct Next.js. `npm run start:cached` is an optional bounded public-HTML gateway in front of the normal Next server; admin/API/RSC/authenticated traffic bypass it. Its extra cache TTL defaults to two seconds and successful CMS writes invalidate it. No dependency or production deployment was added. `npm run start:profile` supports optional process metrics when PERF_METRICS=true is set in the shell. The k6 profiles distinguish request rate and VUs; no 8,000-user capacity is certified. The audit includes PowerShell commands, failed experiments and remaining limits.

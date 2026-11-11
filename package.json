@@ -22,7 +22,12 @@
     "prebuild": "node scripts/patch-payload-style.mjs",
     "setup:neon": "node scripts/init-neon.mjs",
     "db:status": "node scripts/database-command.mjs migrate:status",
-    "lint": "node --import ./scripts/eslint-typescript.mjs node_modules/eslint/bin/eslint.js src scripts tests --max-warnings 0"
+    "lint": "node --import ./scripts/eslint-typescript.mjs node_modules/eslint/bin/eslint.js src scripts tests --max-warnings 0",
+    "start:cached": "node scripts/start-production.mjs",
+    "prestart:cached": "node scripts/check-env.mjs",
+    "start:profile": "node --import ./scripts/runtime-metrics.mjs node_modules/next/dist/bin/next start",
+    "prestart:profile": "node scripts/check-env.mjs",
+    "load:test": "k6 run load-test.js"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.0",

@@ -1,0 +1,16 @@
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:07.604Z","pid":12108,"cpuCorePercent":2.8,"eventLoopBusyPercent":1.5,"eventLoopP99ms":37.4,"rssMiB":57,"heapMiB":8}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:07.668Z","pid":1360,"cpuCorePercent":1.3,"eventLoopBusyPercent":0.3,"eventLoopP99ms":36.9,"rssMiB":102,"heapMiB":43}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:12.608Z","pid":12108,"cpuCorePercent":0.3,"eventLoopBusyPercent":0.3,"eventLoopP99ms":34.6,"rssMiB":57,"heapMiB":8}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:12.672Z","pid":1360,"cpuCorePercent":0.9,"eventLoopBusyPercent":0.3,"eventLoopP99ms":34.5,"rssMiB":103,"heapMiB":43}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:17.618Z","pid":12108,"cpuCorePercent":0.6,"eventLoopBusyPercent":0.3,"eventLoopP99ms":47.1,"rssMiB":57,"heapMiB":8}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:17.680Z","pid":1360,"cpuCorePercent":2.5,"eventLoopBusyPercent":1,"eventLoopP99ms":47,"rssMiB":90,"heapMiB":37}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:22.620Z","pid":12108,"cpuCorePercent":0.3,"eventLoopBusyPercent":0.3,"eventLoopP99ms":34.7,"rssMiB":57,"heapMiB":8}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:22.683Z","pid":1360,"cpuCorePercent":0.3,"eventLoopBusyPercent":0.3,"eventLoopP99ms":34.5,"rssMiB":90,"heapMiB":37}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:27.620Z","pid":12108,"cpuCorePercent":48.1,"eventLoopBusyPercent":42.4,"eventLoopP99ms":59,"rssMiB":62,"heapMiB":11}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:27.695Z","pid":1360,"cpuCorePercent":2.8,"eventLoopBusyPercent":1.9,"eventLoopP99ms":34.2,"rssMiB":90,"heapMiB":38}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:32.622Z","pid":12108,"cpuCorePercent":45.9,"eventLoopBusyPercent":48,"eventLoopP99ms":26.4,"rssMiB":64,"heapMiB":10}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:32.696Z","pid":1360,"cpuCorePercent":2.5,"eventLoopBusyPercent":1.6,"eventLoopP99ms":36.1,"rssMiB":91,"heapMiB":38}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:37.625Z","pid":12108,"cpuCorePercent":44,"eventLoopBusyPercent":43.3,"eventLoopP99ms":24.8,"rssMiB":65,"heapMiB":11}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:37.703Z","pid":1360,"cpuCorePercent":0.9,"eventLoopBusyPercent":1.5,"eventLoopP99ms":37.3,"rssMiB":92,"heapMiB":39}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:42.630Z","pid":12108,"cpuCorePercent":13.7,"eventLoopBusyPercent":13.5,"eventLoopP99ms":35.9,"rssMiB":66,"heapMiB":11}
+{"source":"portfolio-runtime","timestamp":"2026-10-27T05:50:42.711Z","pid":1360,"cpuCorePercent":0.6,"eventLoopBusyPercent":0.6,"eventLoopP99ms":39,"rssMiB":91,"heapMiB":38}
