@@ -1,7 +1,7 @@
 /*
  * Art direction: "power-up". Pure black ground, warm paper type, flame
  * orange/red as the energy colour and a cool ki blue used sparingly.
- * Bebas for shouted display, Mincho serif for chapter headings, grotesk body.
+ * Bebas Neue for display headings, Space Grotesk for everything else.
  * No hairline dividers: sections and rows separate by space, glow and motion.
  * Loaded after theme.css; motion is transform/opacity/clip-path only.
  */
@@ -21,7 +21,7 @@
   --accent: var(--flame);
   --accent-button: var(--flame);
   --blue: var(--ki);
-  --font-serif: var(--font-mincho), 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+  --font-serif: var(--font-display);
   --ease-film: cubic-bezier(.65, 0, .1, 1);
   --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
   --flame-grad: linear-gradient(100deg, #e2462d 0%, #ff6a2b 35%, #ffb347 50%, #ff6a2b 65%, #e2462d 100%);
@@ -341,10 +341,6 @@ li[data-active] .chapter-arrow { transform: rotate(45deg); color: var(--flame); 
 .footer-transmission { color: var(--muted); }
 .footer-links a { color: var(--ink); transition: color .3s; }
 .footer-links a:hover { color: var(--flame-hot); }
-.talk-marquee { display: block; overflow: hidden; margin: 0 calc(-1 * max(48px, calc((100vw - 1240px) / 2))) 40px; border: 0; }
-.talk-marquee > span { display: flex; width: max-content; }
-.talk-marquee > span > span { flex: none; padding: 18px 0; white-space: nowrap; font: 400 clamp(64px, 11vw, 180px)/.9 var(--font-display, 'Bebas Neue', sans-serif); color: var(--ink); transition: color .4s, text-shadow .4s; }
-.talk-marquee:hover > span > span { color: var(--flame); text-shadow: 0 0 40px rgb(255 106 43 / .5); }
 
 /* ---- Loading & route curtain ----------------------------------------- */
 .loading-state { display: grid; gap: 22px; justify-items: center; padding-block: 18vh; }
@@ -402,7 +398,6 @@ li[data-active] .chapter-arrow { transform: rotate(45deg); color: var(--flame); 
   .ship-flyby.reverse { top: auto; bottom: 0; }
   .ship-trail { width: 30vw; height: 2px; }
   .approach-journey li { padding: 18px 16px; gap: 0 14px; }
-  .site-footer .talk-marquee { margin-inline: -20px; }
 }
 
 /* ---- Motion ------------------------------------------------------------ */
@@ -412,7 +407,6 @@ li[data-active] .chapter-arrow { transform: rotate(45deg); color: var(--flame); 
   .info-bar { animation-delay: 1s; }
   .hero-sub { animation-delay: 1.4s; }
   .rotating-stamp svg { animation: stamp-spin 18s linear infinite; }
-  .talk-marquee > span { animation: marquee 22s linear infinite; }
   .route-curtain { animation: curtain-lift 1.1s cubic-bezier(.76, 0, .24, 1) both; }
   .route-curtain-name, .route-curtain-meta { animation: film-fade .5s ease both; }
   .episode-heading h2 em, .origin-copy h2 em, .footer-title h2 span { animation: flame-flow 6s linear infinite; }
@@ -444,3 +438,99 @@ li[data-active] .chapter-arrow { transform: rotate(45deg); color: var(--flame); 
 @keyframes link-rise { from { opacity: 0; transform: translateY(100%) skewY(6deg); } to { opacity: 1; transform: none; } }
 @keyframes flicker { from { transform: scaleY(.55) scaleX(.9); opacity: .7; } to { transform: scaleY(1); opacity: 1; } }
 @keyframes pulse { 50% { opacity: .35; } }
+
+/* =====================================================================
+ * Simplified type + compact rhythm.
+ * Two families only: Bebas Neue for display headings, Space Grotesk for
+ * everything else (labels, numbers, body). Section spacing is tightened so
+ * a visitor reaches content in fewer scrolls.
+ * ===================================================================== */
+:root {
+  --font-serif: var(--font-display);
+  --font-mono: var(--font-body);
+  --section-gap: clamp(56px, 7vw, 88px);
+}
+.episode-heading h2, .origin-copy h2, .footer-title h2, .chapter-title strong, .timeline-item h2,
+.empty-mission-copy h3, .panel-line, .page-heading h1, .detail-heading h1, .about-layout h2, .about-next h2 {
+  font-family: var(--font-display); font-weight: 400; letter-spacing: .005em; line-height: .95; text-transform: uppercase;
+}
+.episode-heading h2 em, .origin-copy h2 em, .footer-title h2 span { font-style: normal; font-weight: 400; }
+.episode-heading h2, .origin-copy h2 { font-size: clamp(44px, 5.6vw, 84px); }
+.footer-title h2 { font-size: clamp(52px, 7vw, 104px); }
+.chapter-title strong { font-size: clamp(30px, 3.6vw, 52px); }
+.timeline-item h2 { font-size: clamp(26px, 2.6vw, 36px); }
+.empty-mission-copy h3 { font-size: clamp(30px, 3.4vw, 46px); }
+.timeline-date, .skill-sticker h3, .origin-fact::before, .chapter-no, .event-index, .approach-number,
+.chapter-navigation a span, .panel-kicker, .rotating-stamp span, .episode-label > span[lang='ja'] { font-family: var(--font-body); }
+.timeline-date { font-size: 15px; font-weight: 600; letter-spacing: .04em; }
+.skill-sticker h3 { font-size: 16px; font-weight: 500; }
+.eyebrow, .episode-label, .chapter-meta, .origin-caption, .power-index, .dock-page, .power-menu-foot,
+.route-curtain-meta, .info-bar, .sheet-header, .mono, .footer-transmission, .footer-bottom {
+  font-family: var(--font-body); letter-spacing: .14em;
+}
+
+/* Compact vertical rhythm. */
+.paper-hero { min-height: max(560px, calc(92svh - 92px)); }
+.hero-sub { padding: 20px 0 28px; margin-top: 12px; }
+.episode-section { padding-top: var(--section-gap); padding-bottom: 0; }
+.episode-heading { margin: 22px 0 28px; gap: 40px; }
+.origin-grid { padding-top: 20px; gap: 6%; }
+.origin-monogram { height: 260px; }
+.origin-facts { margin: 18px 0 22px; }
+.origin-fact { padding: 16px 20px; }
+.skill-group { padding: 20px 22px; }
+.project-index { margin-top: 24px; }
+.chapter-row { padding: 22px 24px; }
+.timeline { gap: 6px; }
+.timeline-item { padding: 20px 22px 20px 36px; gap: 24px; }
+.timeline-item::before { top: 28px; }
+.empty-mission { padding: 34px 36px; }
+.approach-journey { padding-top: 12px; }
+.approach-journey li { padding: 18px; }
+.chapter-navigation { padding-block: 14px; }
+.site-footer { margin-top: var(--section-gap); padding-top: 48px; padding-bottom: 22px; }
+.footer-title { margin: 16px 0 22px; }
+.page-heading.power-banner, .detail-heading.power-banner { padding-top: 64px; padding-bottom: 36px; margin-bottom: 28px; }
+.inner-page { padding-bottom: 56px; min-height: 0; }
+
+@media (max-width: 899px) {
+  :root { --section-gap: 48px; }
+  .paper-hero { min-height: max(520px, calc(86svh - 70px)); }
+  .episode-heading { margin: 14px 0 20px; gap: 16px; }
+  .episode-heading h2, .origin-copy h2 { font-size: clamp(40px, 11vw, 56px); }
+  .origin-grid { gap: 24px; padding-top: 12px; }
+  .origin-monogram { height: 180px; }
+  .chapter-row { padding: 18px 16px; }
+  .timeline-item { padding: 16px 16px 16px 26px; }
+  .empty-mission { padding: 24px 20px; }
+  /* Process: two compact columns instead of five tall stacked rows. */
+  .approach-journey ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .approach-journey li { display: block; padding: 14px; }
+  .approach-journey li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .approach-number { margin-bottom: 8px; }
+  .approach-journey h3 { font-size: 18px; margin: 0 0 4px; }
+  .site-footer { padding-top: 36px; }
+  .footer-title h2 { font-size: clamp(44px, 12vw, 64px); }
+  .page-heading.power-banner, .detail-heading.power-banner { padding-top: 44px; padding-bottom: 28px; }
+}/* Last font stragglers: section labels and Japanese accents use the body face. */
+.section-label, .section-label *, [lang='ja'] { font-family: var(--font-body); }
+.arsenal-empty { padding: 26px 28px; gap: 22px; }
+.arsenal-empty h3 { font-size: clamp(28px, 3vw, 40px); }
+@media (max-width: 899px) {
+  .arsenal-empty { display: block; padding: 22px 20px; }
+  .arsenal-empty .loadout-emblem, .arsenal-empty .loadout-stamp { display: none; }
+  .origin-monogram { height: 150px; }
+  .origin-caption { padding: 10px 14px; }
+  .origin-fact { padding: 14px 16px; }
+  .origin-facts { gap: 6px; margin: 14px 0 18px; }
+}/* Skills read as compact chips, two or more per row. */
+.skill-group { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 2px 14px; }
+.skill-sticker { padding: 5px 0; }
+.skill-groups { padding: 0; gap: 8px; }
+@media (max-width: 899px) {
+  .origin-visual .origin-portrait, .origin-visual .media-image { height: 220px !important; aspect-ratio: auto !important; }
+  .skill-group { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; gap: 0 10px; }
+  .skill-group > h3 { grid-column: 1 / -1; margin-bottom: 4px; }
+  .skill-sticker h3 { font-size: 14px; }
+  .sheet-header { padding: 0 0 10px; }
+}
