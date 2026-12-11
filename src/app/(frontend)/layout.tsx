@@ -12,6 +12,7 @@ import { ScrollStage } from '@/components/scroll-stage'
 import { MotionLayer } from '@/components/motion-layer'
 import { MagneticLink, Reveal } from '@/components/experience'
 import { ExternalLink } from '@/components/content'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
 import '@fontsource-variable/space-grotesk'
 import '@fontsource/bebas-neue/latin-400.css'
@@ -105,6 +106,7 @@ export default async function Layout({
         {!cmsConfigured && (
           <div className="preview-note"> <Copy id="app.frontend.layout.tsx.9" /> </div>
         )}
+        <SpeedInsights />
       </PresentationProvider></body>
     </html>
   )
