@@ -9,6 +9,7 @@
  * reduced-motion users. Without WebGL2 the CSS gradient behind it remains.
  */
 import { useEffect, useRef } from 'react'
+import { currentFlame } from './flame-themes'
 
 const VERTEX = `#version 300 es
 in vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`
@@ -112,6 +113,12 @@ export function ShaderCanvas({ fragment = FRAGMENT, className = 'rain-window', q
     const uR = gl.getUniformLocation(program, 'R')
     const uT = gl.getUniformLocation(program, 'T')
     const uM = gl.getUniformLocation(program, 'M')
+    const uL = gl.getUniformLocation(program, 'L')
+    const uH = gl.getUniformLocation(program, 'H')
+    const uS = gl.getUniformLocation(program, 'S')
+    let flame = currentFlame()
+    const onTheme = () => { flame = currentFlame(); if (still || !running) draw(performance.now()) }
+    window.addEventListener('themechange', onTheme)
 
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -141,6 +148,9 @@ export function ShaderCanvas({ fragment = FRAGMENT, className = 'rain-window', q
       mouse.y += (target.y - mouse.y) * 0.04
       gl!.uniform1f(uT, still ? 12 : (now - start) / 1000)
       gl!.uniform2f(uM, mouse.x, mouse.y)
+      gl!.uniform1f(uL, flame.invert)
+      gl!.uniform1f(uH, flame.hue)
+      gl!.uniform1f(uS, flame.sat)
       gl!.drawArrays(gl!.TRIANGLES, 0, 3)
     }
     // Flames read fine at 30fps; halving the frame rate halves GPU work.
@@ -171,6 +181,7 @@ export function ShaderCanvas({ fragment = FRAGMENT, className = 'rain-window', q
       observer.disconnect()
       io.disconnect()
       document.removeEventListener('visibilitychange', sync)
+      window.removeEventListener('themechange', onTheme)
       removeEventListener('pointermove', move)
       gl.deleteBuffer(buffer)
       gl.deleteProgram(program)

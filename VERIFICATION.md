@@ -6,7 +6,7 @@ At scheduled 500 requests/s with gzip and the same bounded VU allocation, direct
 
 The gateway is opt-in via npm run start:cached; normal npm start and Vercel deployment are unchanged. Existing static rendering/ISR, auth, database pool and frontend were retained. The frontend split experiment was reverted after only a 225-byte emitted-script difference. Full architecture, diagnosis, commands, raw results, resource caveats and remaining gaps: docs/performance/AUDIT.md and docs/performance/results.md.
 
-# GSAP scrolling and responsive motion — 27 October 2026
+# GSAP scrolling and responsive motion ï¿½ 27 October 2026
 
 Replaced public Motion scroll hooks, continuous section perspective/rotation, nested entry scaling and archive layout animation with a shared GSAP/ScrollTrigger engine. Desktop ScrollSmoother uses a short 0.55-second catch-up; touch, narrow and reduced-motion layouts retain native scrolling. Fixed header/cursor/progress UI lives outside the transformed content. Route and breakpoint cleanup owns all contexts/listeners/observers; same-page anchors, initial deep links and skip-link focus are handled explicitly. A single debounced size observer waits for scrolling to stop before refreshing geometry.
 
@@ -50,7 +50,7 @@ Validation: all fourteen tests pass, including a regression test using an invali
 
 ## Admin media picker authentication and storage schema â€” 23 October 2026
 
-The admin media picker lost its session on POST because Payload trusted `http://localhost:3000` while the browser was using `http://127.0.0.1:3000`. The installed Payload cookie strategy accepts same-origin browser GETs without an Origin header, but rejects cookies on POSTs whose Origin is outside the configured CSRF list. `adminCSRFOrigins` now supplies explicit localhost/IPv4/IPv6 loopback aliases only when the configured server itself is loopback, preserving its scheme and port. For a public host it supplies only the canonical origin. No wildcard, arbitrary request-host trust, authentication bypass, or media-access change was added.
+The admin media picker lost its session on POST because Payload trusted `http://127.0.0.1:3000` while the browser was using `http://127.0.0.1:3000`. The installed Payload cookie strategy accepts same-origin browser GETs without an Origin header, but rejects cookies on POSTs whose Origin is outside the configured CSRF list. `adminCSRFOrigins` now supplies explicit localhost/IPv4/IPv6 loopback aliases only when the configured server itself is loopback, preserving its scheme and port. For a public host it supplies only the canonical origin. No wildcard, arbitrary request-host trust, authentication bypass, or media-access change was added.
 
 Once authentication passed, the live check exposed missing S3 plugin columns. The reviewed `20261023_083809_neon_storage_fields` migration adds nullable `media._objectkey` and `_media_v.version__objectkey` columns only. It was applied to Neon successfully; no existing content was deleted or rewritten. The generated schema snapshot is retained for future migrations.
 

@@ -45,7 +45,7 @@ function acceptsGzip(value = '') {
 }
 
 /** Only anonymous, query-free HTML documents are cached. Next remains the authority. */
-export function createPublicGateway({ upstream, ttlMs = 2000, maxBytes = 16*1024*1024, maxEntries = 32, timeoutMs = 300000 }) {
+export function createPublicGateway({ upstream, ttlMs = 2000, maxBytes = 16*1024*1024, maxEntries = 32, timeoutMs = 300000, onWrite = () => {} }) {
   const origin = new URL(upstream)
   if (origin.protocol !== 'http:' || !['127.0.0.1','localhost','[::1]'].includes(origin.hostname) || origin.username || origin.password || origin.search || origin.pathname !== '/') throw new Error('Gateway upstream must be an HTTP loopback origin')
   if (!Number.isInteger(ttlMs) || ttlMs < 0 || ttlMs > 5000 || !Number.isInteger(maxBytes) || maxBytes < 1 || !Number.isInteger(maxEntries) || maxEntries < 1) throw new Error('Invalid bounded cache settings')
@@ -93,7 +93,7 @@ export function createPublicGateway({ upstream, ttlMs = 2000, maxBytes = 16*1024
     const outgoing = http.request(new URL(request.url, origin), {method:request.method,headers:forwardHeaders(request),agent,signal:AbortSignal.timeout(timeoutMs)}, result => {
       response.writeHead(result.statusCode || 502, {...headersWithoutHop(result.headers),'x-portfolio-cache':'BYPASS'})
       const mutation = !['GET','HEAD','OPTIONS'].includes(request.method) && (request.url.startsWith('/api/') || request.url.startsWith('/admin'))
-      result.on('end', () => { if (mutation && result.statusCode >= 200 && result.statusCode < 400) invalidate() })
+      result.on('end', () => { if (mutation && result.statusCode >= 200 && result.statusCode < 400) { invalidate(); onWrite() } })
       result.on('error', () => response.destroy())
       result.pipe(response)
     })
@@ -144,5 +144,7 @@ export function createPublicGateway({ upstream, ttlMs = 2000, maxBytes = 16*1024
     }
   })
   server.on('close', () => { invalidate(); agent.destroy() })
+  // Lets a cluster primary clear this worker's cache after another worker saw a CMS write.
+  server.invalidate = invalidate
   return server
 }

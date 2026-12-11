@@ -23,7 +23,7 @@ jobs:
       NEXT_TELEMETRY_DISABLED: '1'
       # No database or storage secrets are provided. The build uses the
       # bundled fallback content, so CI never touches production data.
-      NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+      NEXT_PUBLIC_SERVER_URL: http://127.0.0.1:3000
     steps:
       - uses: actions/checkout@v4
         with:

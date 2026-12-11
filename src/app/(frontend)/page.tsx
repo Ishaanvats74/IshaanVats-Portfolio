@@ -75,7 +75,6 @@ export default async function Home() {
         <div className="info-bar container">
           <span><i className="live-dot" aria-hidden="true" />{settings.location}</span>
           <LiveClock />
-          <span className="info-credit"><Copy id="app.frontend.page.tsx.3" /></span>
         </div>
         <AuraFlames />
         <HeroName name={settings.name} />
@@ -94,22 +93,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      </div>
-      <div id="chapters" className="chapter-navigation">
-        <div className="container">
-          <CMSAnchor href="#profile">
-            <span>01</span><Copy id="app.frontend.page.tsx.9" /> <ArrowUpRight size={14} />
-          </CMSAnchor>
-          <CMSAnchor href="#arsenal">
-            <span>02</span><Copy id="app.frontend.page.tsx.10" /> <ArrowUpRight size={14} />
-          </CMSAnchor>
-          <CMSAnchor href="#work">
-            <span>03</span><Copy id="app.frontend.page.tsx.11" /> <ArrowUpRight size={14} />
-          </CMSAnchor>
-          <CMSAnchor href="#contact">
-            <span>→</span><Copy id="app.frontend.page.tsx.12" /> <ArrowUpRight size={14} />
-          </CMSAnchor>
-        </div>
       </div>
       <section
         className="origin-section container episode-section"
@@ -131,13 +114,8 @@ export default async function Home() {
                   <b lang="ja"><Copy id="app.frontend.page.tsx.14" /></b>
                 </div>
               )}
-              <div className="origin-caption">
-                <span>{settings.name} <Copy id="app.frontend.page.tsx.15" /></span>
-                <Code2 size={20} />
-              </div>
             </div>
             <div className="origin-copy">
-              <span className="eyebrow"><Copy id="app.frontend.page.tsx.16" /></span>
               <h2> <Copy id="app.frontend.page.tsx.17" /> <br />
                 <em><Copy id="app.frontend.page.tsx.18" /></em>
               </h2>
@@ -173,10 +151,6 @@ export default async function Home() {
             </div>
             {skills.length ? (
               <div className="arsenal-sheet">
-                <div className="sheet-header">
-                  <span><Copy id="app.frontend.page.tsx.24" /></span>
-                  <span>{skills.length} <Copy id="app.frontend.page.tsx.25" /></span>
-                </div>
                 <div className="skill-groups">
                   {groups.map((category) => (
                     <div className="skill-group" key={category}>
@@ -189,7 +163,6 @@ export default async function Home() {
                     </div>
                   ))}
                 </div>
-                <p className="sheet-note"> <Copy id="app.frontend.page.tsx.27" /> </p>
               </div>
             ) : (
               <div className="arsenal-empty">

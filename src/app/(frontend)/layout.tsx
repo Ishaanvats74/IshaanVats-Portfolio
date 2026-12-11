@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const copy = copyReader(await getPresentation())
   return {
     metadataBase: new URL(
-      process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000',
+      process.env.NEXT_PUBLIC_SERVER_URL || 'http://127.0.0.1:3000',
     ),
     title: {
       default: `${settings.name} — ${copy('meta.titleSuffix')}`,
@@ -35,8 +35,10 @@ export async function generateMetadata(): Promise<Metadata> {
       title: settings.seo?.title || settings.name,
       description: settings.biography,
       type: 'website',
-      images: settings.seo?.image?.url ? [settings.seo.image.url] : [],
+      // Without a CMS image, the generated opengraph-image.tsx is used.
+      ...(settings.seo?.image?.url ? { images: [settings.seo.image.url] } : {}),
     },
+    twitter: { card: 'summary_large_image', title: settings.seo?.title || settings.name, description: settings.biography },
   }
 }
 export default async function Layout({
@@ -46,18 +48,17 @@ export default async function Layout({
 }) {
   const [settings, presentation] = await Promise.all([getSettings(), getPresentation()])
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved theme before first paint (no flash). Static string, no user input. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{var f=localStorage.getItem('flame');if(/^(orange|red|yellow|green|blue|purple|black)$/.test(f||''))document.documentElement.dataset.flame=f}catch(e){}" }} />
+      </head>
       <body><PresentationProvider value={presentation}>
         <CMSAnchor className="skip-link" href="#main"> <Copy id="app.frontend.layout.tsx.1" /> </CMSAnchor>
         <Visible name="navigation"><Navigation settings={settings} /></Visible>
         <ScrollStage><main id="main">{children}</main>
         <Visible name="contact"><Reveal>
           <footer id="contact" className="site-footer"><EmberField className="footer-flames" />
-            <div className="footer-transmission">
-              <span><Copy id="app.frontend.layout.tsx.2" /></span>
-              <span lang="ja" aria-hidden="true"> <Copy id="app.frontend.layout.tsx.3" /> </span>
-            </div>
-            <div className="eyebrow"> <Copy id="app.frontend.layout.tsx.4" /> </div>
             <div className="footer-title">
               <h2> <Copy id="app.frontend.layout.tsx.5" /> <br />
                 <span><Copy id="app.frontend.layout.tsx.6" /></span>

@@ -8,7 +8,7 @@ Theme colors and font tokens live in `src/app/(frontend)/theme.css`. Background,
 
 ## Run the preview
 
-Node.js 22+ is recommended. Install dependencies with `npm ci`, then `npm run dev`. Open http://localhost:3000. Without database credentials the frontend explicitly runs in local preview mode, using only the supplied biography and GitHub URL. All content archives are empty. Preview mode does not provide a functioning admin/database.
+Node.js 22+ is recommended. Install dependencies with `npm ci`, then `npm run dev`. Open http://127.0.0.1:3000. Without database credentials the frontend explicitly runs in local preview mode, using only the supplied biography and GitHub URL. All content archives are empty. Preview mode does not provide a functioning admin/database.
 
 ## Connect Payload to Neon
 
@@ -101,6 +101,6 @@ GSAP scrolling and responsive motion behavior are documented in [docs/motion-gui
 
 ### Production load testing
 
-See [the measured audit](docs/performance/AUDIT.md) and [raw comparison](docs/performance/results.md). `npm start` remains direct Next.js. `npm run start:cached` is an optional bounded public-HTML gateway in front of the normal Next server; admin/API/RSC/authenticated traffic bypass it. Its extra cache TTL defaults to two seconds and successful CMS writes invalidate it. No dependency or production deployment was added. `npm run start:profile` supports optional process metrics when PERF_METRICS=true is set in the shell. The k6 profiles distinguish request rate and VUs; no 8,000-user capacity is certified. The audit includes PowerShell commands, failed experiments and remaining limits.
+See [the measured audit](docs/performance/AUDIT.md) and [raw comparison](docs/performance/results.md). `npm start` (same as `npm run start:cached`) runs a bounded public-HTML gateway in front of the normal Next server; use `npm run start:next` for plain Next.js. The gateway runs `GATEWAY_WORKERS` processes on the same port (default: CPU threads minus one, at most 8); a CMS write seen by any worker clears every worker's cache, and a crashed worker is replaced automatically. Local k6 results on a 12-thread PC (`MODE=users`, k6 on the same machine): plain Next.js at 500 users, 135 req/s, p95 4.6s; gateway with 8 workers at 2,000 users, p95 7ms; ramping 4,000 to 8,000 users, 3,685 req/s, 0 failures out of 428,006 requests, p95 1.33s. On Vercel the CDN does this caching instead (pages send `s-maxage=3600`), so the `start` script is not used there. In the gateway, admin/API/RSC/authenticated traffic bypass it. Its extra cache TTL defaults to two seconds and successful CMS writes invalidate it. No dependency or production deployment was added. `npm run start:profile` supports optional process metrics when PERF_METRICS=true is set in the shell. The k6 profiles distinguish request rate and VUs; no 8,000-user capacity is certified. The audit includes PowerShell commands, failed experiments and remaining limits.
 
 See [docs/deployment.md](docs/deployment.md) for the Vercel, CI and rollback guide.

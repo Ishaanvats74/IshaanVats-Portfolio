@@ -70,4 +70,6 @@ test('a production public URL in .env does not reject local development admin sa
   assert.equal(payloadServerURL({ ...env, PORT: '3021' }), 'http://127.0.0.1:3021')
   assert.equal(payloadServerURL({ ...env, NODE_ENV: 'production' }), 'https://portfolio.example')
   assert.equal(payloadServerURL({ ...env, NEXT_PUBLIC_SERVER_URL: 'http://localhost:4000' }), 'http://localhost:4000')
+  // next dev is plain HTTP: an https loopback URL must not break admin CSRF.
+  assert.equal(payloadServerURL({ ...env, NEXT_PUBLIC_SERVER_URL: 'https://127.0.0.1:3000/' }), 'http://127.0.0.1:3000')
 })

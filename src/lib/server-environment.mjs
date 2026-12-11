@@ -4,11 +4,15 @@
  * @param {Record<string, string | undefined>} env
  */
 export function payloadServerURL(env) {
-  const configured = env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
-  if (env.NODE_ENV === 'development' && !['localhost', '127.0.0.1', '[::1]'].includes(new URL(configured).hostname)) {
-    return `http://127.0.0.1:${env.PORT || '3000'}`
+  const configured = env.NEXT_PUBLIC_SERVER_URL || 'http://127.0.0.1:3000'
+  if (env.NODE_ENV === 'development') {
+    // `next dev` serves plain HTTP. A loopback URL written as https (or a
+    // deployed URL) would make Payload's CSRF check reject every admin save.
+    const url = new URL(configured)
+    if (!['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) return `http://127.0.0.1:${env.PORT || '3000'}`
+    return `http://${url.host}`
   }
-  return configured
+  return configured.replace(/\/+$/, '')
 }
 
 /** Explicit loopback aliases for local admin POSTs; never trust arbitrary request hosts.

@@ -1,5 +1,5 @@
 import { withPayload } from '@payloadcms/next/withPayload'
-const origin = new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000')
+const origin = new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'http://127.0.0.1:3000')
 
 export default withPayload({
   poweredByHeader: false,

@@ -1,5 +1,0 @@
-from fastapi import HTTPException
-
-
-def fail(code: str, message: str, status: int = 400):
-    raise HTTPException(status_code=status, detail={"code": code, "message": message})

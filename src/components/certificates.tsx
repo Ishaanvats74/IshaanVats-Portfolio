@@ -21,7 +21,7 @@ export function CertificateGrid({entries,filters=true,limit}:{entries:Entry[];fi
   {shown.length ? <div className="certificate-grid">{shown.map((entry,index)=>{
    const file=entry.certificateFile
    const preview=entry.previewImage || (file?.mimeType?.startsWith('image/')?file:undefined)
-   const fileURL=file?.url?mediaSource(file.url,process.env.NEXT_PUBLIC_SERVER_URL||'http://localhost:3000'):undefined
+   const fileURL=file?.url?mediaSource(file.url,process.env.NEXT_PUBLIC_SERVER_URL||'http://127.0.0.1:3000'):undefined
    const verify=safeURL(entry.credentialURL)
    return <Reveal key={entry.id} delay={Math.min(index,5)*.09}><article className="certificate-card">
     {preview?.url ? <MediaImage media={preview} className="certificate-preview" sizes="(max-width:700px) calc(100vw - 36px), (max-width:1100px) 45vw, 380px"/> : <div className="certificate-placeholder" aria-hidden="true"><Award size={52} strokeWidth={1}/></div>}

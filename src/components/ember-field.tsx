@@ -9,8 +9,9 @@ import { ShaderCanvas } from './rain-window'
 
 const EMBERS = `#version 300 es
 precision highp float;
-uniform vec2 R; uniform float T; uniform vec2 M;
+uniform vec2 R; uniform float T; uniform vec2 M; uniform float L; uniform float H; uniform float S;
 out vec4 o;
+vec3 hue(vec3 c, float a){ const vec3 k = vec3(.57735); float co = cos(a); return c * co + cross(k, c) * sin(a) + k * dot(k, c) * (1. - co); }
 float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float n(vec2 p){
   vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
@@ -34,7 +35,11 @@ void main(){
   float e = h(id);
   float ember = smoothstep(.08, 0., length(fr - (vec2(h(id + 3.), h(id + 7.)) - .5) * .6)) * step(.95, e);
   col += vec3(1., .55, .2) * ember * (.5 + .5 * sin(t * 5. + e * 40.)) * smoothstep(1.1, .1, uv.y);
-  o = vec4(col * .8, 1.);
+  col *= .8;
+  // Theme: rotate the orange fire to the chosen hue, optionally grey, optionally inverted for a white page.
+  col = max(hue(col, H), 0.);
+  col = mix(vec3(dot(col, vec3(.299, .587, .114))), col, S);
+  o = vec4(mix(col, 1. - col, L), 1.);
 }`
 
 export function EmberField({ className = '' }: { className?: string }) {

@@ -30,8 +30,10 @@ export function MotionLayer() {
         gsap.fromTo(label, { '--rule': 0 }, { '--rule': 1, ease: 'none',
           scrollTrigger: { trigger: label, start: 'top 92%', end: 'top 55%', scrub: true } })
       })
-      const hero = document.querySelector<HTMLElement>('#hero .hero-sub')
-      if (hero) gsap.to(hero, { yPercent: -14, autoAlpha: 0, ease: 'none',
+      // Children, not .hero-sub itself: .hero-sub runs a CSS intro fade, and a
+      // tween created mid-intro would record opacity 0 as its start value.
+      const hero = document.querySelectorAll<HTMLElement>('#hero .hero-sub > *')
+      if (hero.length) gsap.fromTo(hero, { yPercent: 0, autoAlpha: 1 }, { yPercent: -14, autoAlpha: 0, ease: 'none',
         scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } })
       // The anime panel grows from a framed cel to full bleed as it arrives.
       if (document.querySelector('.panel-frame')) {

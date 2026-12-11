@@ -8,6 +8,7 @@ import { ArrowUpRight } from 'lucide-react'
 import type { Settings } from '@/lib/content'
 import { EmberField } from './ember-field'
 import { LiveClock } from './live-clock'
+import { ThemeToggle } from './theme-toggle'
 
 /**
  * Floating dock + full-screen "power" menu. The dock stays small (wordmark,
@@ -58,6 +59,7 @@ export function Navigation({ settings }: { settings: Settings }) {
         <Link className="dock-resume" href="/resume">
           <Copy id="components.navigation.tsx.4" /> <ArrowUpRight size={14} aria-hidden="true" />
         </Link>
+        <ThemeToggle />
         <button
           ref={toggle}
           className="dock-toggle"
