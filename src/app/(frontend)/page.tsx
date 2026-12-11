@@ -7,8 +7,12 @@ import { Copy } from '@/components/presentation'
 import { CMSLink as Link } from '@/components/presentation'
 import { ArrowDown, ArrowUpRight, Code2, GraduationCap, Users, MapPin } from 'lucide-react'
 import { getEntries, getSettings, getPresentation } from '@/lib/data'
-import { AnimeBackground } from '@/components/anime-background'
-import { AnimeTitle } from '@/components/anime-title'
+import { AuraFlames } from '@/components/aura-flames'
+import { HeroName } from '@/components/hero-name'
+import { RotatingStamp } from '@/components/rotating-stamp'
+import { LiveClock } from '@/components/live-clock'
+import { ProjectIndex } from '@/components/project-index'
+import { ShipFlyby } from '@/components/ship-flyby'
 import {
   Approach,
   MagneticLink,
@@ -18,7 +22,6 @@ import {
   EventRow,
   ExternalLink,
   MediaImage,
-  ProjectCard,
 } from '@/components/content'
 import { dateLabel } from '@/lib/utils'
 
@@ -67,38 +70,31 @@ export default async function Home() {
   const groups = [...new Set(skills.map(skill => skill.category || 'Other'))].sort((a,b) => { const rank=(v:string)=>{const i=categoryOrder.indexOf(v);return i<0?categoryOrder.length:i};return rank(a)-rank(b) })
   return (
     <HomeSections>
-      <section id="hero" className="opening-hero" aria-label={copy('app.frontend.page.tsx.prop.1')}>
-        <AnimeBackground />
-        <div className="hero-topline container">
-          <span className="mono"><Copy id="app.frontend.page.tsx.2" /></span>
-          <span className="mono">
-            <MapPin size={12} />
-            {settings.location}
-          </span>
+      <div id="hero" className="opening">
+      <section className="paper-hero" aria-label={copy('app.frontend.page.tsx.prop.1')}>
+        <div className="info-bar container">
+          <span><i className="live-dot" aria-hidden="true" />{settings.location}</span>
+          <LiveClock />
+          <span className="info-credit"><Copy id="app.frontend.page.tsx.3" /></span>
         </div>
-        <div className="hero-content container">
-          <div className="hero-kicker">
-            <span /> <Copy id="app.frontend.page.tsx.3" /> </div>
-          <AnimeTitle name={settings.name} />
-          <div className="hero-description">
-            <h2><Copy id="app.frontend.page.tsx.4" /></h2>
+        <AuraFlames />
+        <HeroName name={settings.name} />
+        <RotatingStamp text={`${settings.name.toUpperCase()} • AI ENGINEER • FULL-STACK • `} />
+        <div className="hero-sub container">
+          <p className="hero-role"><span>Full-Stack Developer</span><span>AI Engineer</span><span>Building intelligent systems</span></p>
+          <div className="hero-sub-copy">
+            <p className="hero-lede"><Copy id="app.frontend.page.tsx.4" /></p>
+            <div className="hero-cta">
+              <MagneticLink href="#work" className="button"><Copy id="app.frontend.page.tsx.5" /> <ArrowUpRight size={18} /></MagneticLink>
+              <CMSAnchor href="#contact" className="text-link"><Copy id="app.frontend.page.tsx.6" /> <ArrowUpRight size={16} /></CMSAnchor>
+              {settings.socialLinks?.map((link) => (
+                <ExternalLink key={link.url} href={link.url} className="hero-social">{link.label}</ExternalLink>
+              ))}
+            </div>
           </div>
-          <div className="hero-actions-new">
-            <MagneticLink href="#work" className="button"> <Copy id="app.frontend.page.tsx.5" /> <ArrowUpRight size={18} />
-            </MagneticLink>
-            <CMSAnchor href="#contact" className="text-link"> <Copy id="app.frontend.page.tsx.6" /> <ArrowUpRight size={16} />
-            </CMSAnchor>
-          </div>
-        </div>
-        <div className="hero-ending container">
-          <span className="mono">{settings.homepage?.eyebrow}</span>
-          <CMSAnchor href="#profile" className="scroll-prompt">
-            <span><Copy id="app.frontend.page.tsx.7" /></span>
-            <ArrowDown size={16} />
-          </CMSAnchor>
-          <span className="hero-japanese" lang="ja" aria-hidden="true"> <Copy id="app.frontend.page.tsx.8" /> </span>
         </div>
       </section>
+      </div>
       <div id="chapters" className="chapter-navigation">
         <div className="container">
           <CMSAnchor href="#profile">
@@ -161,6 +157,7 @@ export default async function Home() {
         </Reveal>
       </section>
       <section className="arsenal-section episode-section" id="arsenal">
+        <ShipFlyby />
         <div className="container">
           <Reveal>
             <Episode number="02" title={copy('app.frontend.page.tsx.prop.4')} japanese={copy('app.frontend.page.tsx.prop.5')} />
@@ -225,13 +222,7 @@ export default async function Home() {
           </div>
         </Reveal>
         {selected.length ? (
-          <div className="mission-grid">
-            {selected.map((entry, index) => (
-              <Reveal key={entry.id} className="mission-item" delay={(index % 2) * 0.12}>
-                <ProjectCard entry={entry} index={index} />
-              </Reveal>
-            ))}
-          </div>
+          <ProjectIndex entries={selected} />
         ) : (
           <Reveal>
             <div className="empty-mission">
@@ -298,6 +289,7 @@ export default async function Home() {
         </section>
       )}
       <section id="certificates" className="container episode-section certificates-section">
+        <ShipFlyby reverse />
         <Reveal><div className="episode-label"><span>{copy('certificates.episode')}</span><span lang="ja" aria-hidden="true">{copy('certificates.headingJP')}</span></div>
           <div className="episode-heading"><h2>{copy('certificates.homeTitle')}</h2><div><p>{copy('certificates.homeDescription')}</p><Link href="/certificates" className="text-link">{copy('certificates.more')}<ArrowUpRight size={16}/></Link></div></div>
         </Reveal>
