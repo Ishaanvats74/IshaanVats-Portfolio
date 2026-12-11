@@ -1,7 +1,7 @@
 'use client'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
-import { gsap, ScrollSmoother, ScrollTrigger } from '@/lib/gsap'
+import { gsap, ScrollTrigger } from '@/lib/gsap'
 
 /** One scroll owner. Touch, reduced-motion and no-JS visitors retain native scroll. */
 export function ScrollStage({ children }: { children: ReactNode }) {
@@ -10,25 +10,10 @@ export function ScrollStage({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   useLayoutEffect(() => {
     if (!wrapper.current || !content.current) return
-    const media = gsap.matchMedia()
-    let smoother: ScrollSmoother | undefined
-    media.add('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-      document.documentElement.dataset.smoothScroll = 'true'
-      smoother = ScrollSmoother.create({
-        wrapper: wrapper.current!, content: content.current!,
-        smooth: 0.55, smoothTouch: false, effects: false,
-        normalizeScroll: false, autoResize: false,
-      })
-      return () => {
-        smoother?.kill()
-        smoother = undefined
-        delete document.documentElement.dataset.smoothScroll
-      }
-    })
+    // Native scrolling everywhere: ScrollSmoother's eased catch-up felt laggy.
     const scrollTo = (target: HTMLElement, animate: boolean) => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (smoother) smoother.scrollTo(target, animate && !reduced, 'top 96px')
-      else target.scrollIntoView({ behavior: animate && !reduced ? 'smooth' : 'instant', block: 'start' })
+      target.scrollIntoView({ behavior: animate && !reduced ? 'smooth' : 'instant', block: 'start' })
     }
     const hashTarget = () => {
       try { return document.getElementById(decodeURIComponent(location.hash.slice(1))) }
@@ -78,7 +63,6 @@ export function ScrollStage({ children }: { children: ReactNode }) {
       resize.disconnect()
       document.removeEventListener('click', anchor, true)
       window.removeEventListener('hashchange', restoreHash)
-      media.revert()
     }
   }, [pathname])
   return <div ref={wrapper} id="smooth-wrapper"><div ref={content} id="smooth-content">{children}</div></div>

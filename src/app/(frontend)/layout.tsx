@@ -7,6 +7,7 @@ import { CMSLink as Link } from '@/components/presentation'
 import { ArrowUpRight } from 'lucide-react'
 import { getSettings, getPresentation, cmsConfigured } from '@/lib/data'
 import { Navigation } from '@/components/navigation'
+import { EmberField } from '@/components/ember-field'
 import { ScrollStage } from '@/components/scroll-stage'
 import { MotionLayer } from '@/components/motion-layer'
 import { MagneticLink, Reveal } from '@/components/experience'
@@ -15,6 +16,10 @@ import './globals.css'
 import '@fontsource-variable/space-grotesk'
 import '@fontsource/bebas-neue/latin-400.css'
 import './theme.css'
+import './premium.css'
+import { Shippori_Mincho } from 'next/font/google'
+
+const mincho = Shippori_Mincho({ weight: ['500', '700', '800'], subsets: ['latin'], variable: '--font-mincho', display: 'swap' })
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings()
@@ -43,13 +48,18 @@ export default async function Layout({
 }) {
   const [settings, presentation] = await Promise.all([getSettings(), getPresentation()])
   return (
-    <html lang="en">
+    <html lang="en" className={mincho.variable}>
       <body><PresentationProvider value={presentation}>
         <CMSAnchor className="skip-link" href="#main"> <Copy id="app.frontend.layout.tsx.1" /> </CMSAnchor>
         <Visible name="navigation"><Navigation settings={settings} /></Visible>
         <ScrollStage><main id="main">{children}</main>
         <Visible name="contact"><Reveal>
-          <footer id="contact" className="site-footer">
+          <footer id="contact" className="site-footer"><EmberField className="footer-flames" />
+            {settings.email && (
+              <CMSAnchor href={`mailto:${settings.email}`} className="talk-marquee" aria-label={`Email ${settings.name}`}>
+                <span aria-hidden="true">{Array.from({ length: 2 }, (_, k) => <span key={k}>{"LET'S TALK ✦ LET'S TALK ✦ LET'S TALK ✦ LET'S TALK ✦ "}</span>)}</span>
+              </CMSAnchor>
+            )}
             <div className="footer-transmission">
               <span><Copy id="app.frontend.layout.tsx.2" /></span>
               <span lang="ja" aria-hidden="true"> <Copy id="app.frontend.layout.tsx.3" /> </span>

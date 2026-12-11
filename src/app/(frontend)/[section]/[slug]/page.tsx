@@ -1,3 +1,4 @@
+import { EmberField } from '@/components/ember-field'
 import { getPresentation } from '@/lib/data'
 import { copyReader } from '@/lib/presentation'
 import { Copy } from '@/components/presentation'
@@ -25,7 +26,7 @@ export default async function Detail({ params }: { params: Promise<{ section: st
   const entry = await getEntry(collectionFor[section], slug)
   if (!entry) notFound()
   return <article id="top" className="container inner-page detail-page"><Link className="back-link mono" href={`/${section}`}><Copy id="app.frontend.section.slug.page.tsx.1" /> {section.toUpperCase()}</Link>
-    <header className="detail-heading"><div className="eyebrow">{entry.category || section} {entry.startDate && `/ ${dateLabel(entry.startDate)}`}</div><h1>{entry.title}<span className="blue">.</span></h1>{(entry.tagline || entry.excerpt) && <p>{entry.tagline || entry.excerpt}</p>}<ProjectLinks entry={entry} /><ExternalLink href={entry.eventURL} className="text-link"><Copy id="app.frontend.section.slug.page.tsx.2" /></ExternalLink></header>
+    <header className="detail-heading power-banner"><EmberField /><div className="eyebrow">{entry.category || section} {entry.startDate && `/ ${dateLabel(entry.startDate)}`}</div><h1>{entry.title}<span className="blue">.</span></h1>{(entry.tagline || entry.excerpt) && <p>{entry.tagline || entry.excerpt}</p>}<ProjectLinks entry={entry} /><ExternalLink href={entry.eventURL} className="text-link"><Copy id="app.frontend.section.slug.page.tsx.2" /></ExternalLink></header>
     <MediaImage media={entry.coverImage || entry.poster} priority />
     <div className="detail-layout"><aside><dl>{[
       [copy('detail.role'), entry.caseStudy?.role || entry.role], [copy('detail.organization'), entry.organization?.title || entry.organizer?.title], [copy('detail.location'), entry.location], [copy('detail.track'), entry.track], [copy('detail.status'), entry.status],

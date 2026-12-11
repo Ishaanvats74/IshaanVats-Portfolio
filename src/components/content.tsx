@@ -1,5 +1,6 @@
 'use client'
 import { useCopy } from './presentation'
+import { EmberField } from './ember-field'
 import { Copy } from '@/components/presentation'
 import { CMSLink as Link } from '@/components/presentation'
 import { MagneticLink, ProjectSurface } from './experience'
@@ -13,7 +14,7 @@ import { projectLinks, safeURL } from '@/lib/links'
 import { dateLabel } from '@/lib/utils'
 
 export function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) { return <div className="section-label"><span>({number})</span>{children}<ArrowDown size={14} /></div> }
-export function PageHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) { return <div className="page-heading"><div className="eyebrow">{eyebrow}</div><h1>{title}<span className="blue">.</span></h1>{description && <p>{description}</p>}</div> }
+export function PageHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) { return <div className="page-heading power-banner"><EmberField /><div className="eyebrow">{eyebrow}</div><h1>{title}<span className="blue">.</span></h1>{description && <p>{description}</p>}</div> }
 export function MediaImage({ media, priority = false, className = '', fit = 'cover', sizes = '(max-width: 700px) calc(100vw - 40px), 55vw' }: { media?: Media; priority?: boolean; className?: string; sizes?: string; fit?: 'cover' | 'contain' }) {
   if (!media?.url) return null
   const origin = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'

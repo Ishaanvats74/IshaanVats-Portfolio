@@ -1,4 +1,4 @@
-# Portfolio motion — 27 October 2026
+# Portfolio motion - 27 October 2026
 
 The public site uses the existing GSAP dependency with ScrollTrigger and ScrollSmoother. No packages were added. Payload keeps its separate layout and styling.
 
@@ -28,3 +28,11 @@ Browser checks covered 320px and 390px phones, 768px tablet, and the default 128
 Screenshot: `docs/mobile-gsap-preview.png`. TypeScript, lint and all twenty-one tests passed, including a regression for local CMS media with a deployed public URL. Production build results are recorded in VERIFICATION.md. These are functional/layout checks, not a device-wide FPS benchmark.
 
 References: [ScrollSmoother](https://gsap.com/docs/v3/Plugins/ScrollSmoother/), [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/), [matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/).
+
+## 3D hero and premium layer
+
+- `hero-stage.tsx` decides whether to load WebGL: desktop width = 900px, fine pointer, no reduced motion, no Save-Data, = 4 CPU cores and a WebGL context. Otherwise three.js is never downloaded and the existing CSS/SVG scenery remains.
+- `hero-scene.tsx` (dynamic import, `ssr: false`) draws a multi-agent constellation: a retrieval core, six agent hubs with satellite nodes, inter-agent links and 48 travelling signal pulses. Five draw calls (instanced nodes, one line set, one point set, two core meshes). DPR capped at 1.6. Rendering stops (`frameloop: never`) when the hero is offscreen or the tab is hidden; React Three Fiber disposes GPU resources on unmount. The camera dollies in on load, follows the pointer, and the structure spreads as the hero scrolls away.
+- `tilt-card.tsx` adds pointer-driven 3D tilt and a cursor-following highlight to featured projects (desktop only, GSAP quickTo).
+- `motion-layer.tsx` adds scrubbed heading drift, episode rules drawn by scroll, a hero fade-out, and active-chapter indication on the in-page chapter navigation.
+- `premium.css` holds colour tokens, glows, card/button micro-interactions, the CSS hero entrance and the route transition (`template.tsx`). All motion sits inside `prefers-reduced-motion: no-preference`.
